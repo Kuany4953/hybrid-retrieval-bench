@@ -1,0 +1,50 @@
+[project]
+name = "hybrid-retrieval-bench"
+version = "0.1.0"
+description = "BM25 vs dense vs hybrid RRF retrieval, measured on labelled IR data"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.118",
+    "uvicorn[standard]>=0.37",
+    "pydantic>=2.11",
+    "qdrant-client>=1.12",
+    "fastembed>=0.5",
+    "numpy>=2.3",
+    "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "pytest-cov>=6.2", "mypy>=1.17", "ruff>=0.13", "pip-audit>=2.7"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hybench"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+files = ["src", "tests", "bench"]
+
+[[tool.mypy.overrides]]
+module = ["qdrant_client.*", "fastembed.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=hybench --cov-report=term-missing --cov-branch"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN", "S"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN401", "S101"]

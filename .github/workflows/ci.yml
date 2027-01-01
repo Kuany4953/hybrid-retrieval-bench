@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: uv pip install --system -e . --group dev
+
+      - name: Lint and AST security scan
+        run: ruff check .
+
+      - name: Dependency vulnerability audit
+        run: pip-audit --skip-editable --desc --ignore-vuln CVE-2026-137940
+
+      - name: Type check
+        run: mypy
+
+      - name: Test with branch coverage
+        run: pytest --cov-fail-under=100

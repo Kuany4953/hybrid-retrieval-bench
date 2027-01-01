@@ -15,7 +15,10 @@ jobs:
           python-version: "3.13"
 
       - name: Install
-        run: uv pip install --system -e . --group dev
+        run: |
+          uv venv
+          uv pip install -e . --group dev
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Lint and AST security scan
         run: ruff check .

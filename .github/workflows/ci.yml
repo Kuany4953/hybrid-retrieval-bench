@@ -16,7 +16,7 @@ jobs:
 
       - name: Install
         run: |
-          uv venv
+          uv venv --clear
           uv pip install -e . --group dev
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
